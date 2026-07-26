@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Квантовый код твоего номера — Luna Miller</title>
+<style>
+  :root{
+    --ink:#f4efe4; --bg:#0d1912; --bg2:#132420; --line:#2a3f34;
+    --gold:#c9a24b; --gold-bright:#e8c874; --muted:#9fb0a4; --danger:#c1654a;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  @keyframes twinkle{
+    0%, 100%{ opacity:.35; }
+    50%{ opacity:.85; }
+  }
+  @keyframes slowRotate{
+    from{ transform:translateX(-50%) rotate(0deg); }
+    to{ transform:translateX(-50%) rotate(360deg); }
+  }
+  html{ background:var(--bg); }
+  body{
+    position:relative;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(201,162,75,0.14), transparent 60%),
+      radial-gradient(900px 600px at 110% 15%, rgba(201,162,75,0.10), transparent 55%),
+      radial-gradient(800px 900px at 50% 100%, rgba(201,162,75,0.06), transparent 60%),
+      var(--bg);
+    color:var(--ink); font-family:'Georgia','Iowan Old Style',serif;
+    min-height:100vh; -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* Мерцающие частицы — эффект звёздной пыли */
+  body::after{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 20% 25%, rgba(232,200,116,0.9), transparent),
+      radial-gradient(1px 1px at 75% 15%, rgba(232,200,116,0.7), transparent),
+      radial-gradient(1.5px 1.5px at 60% 45%, rgba(232,200,116,0.8), transparent),
+      radial-gradient(1px 1px at 85% 70%, rgba(232,200,116,0.6), transparent),
+      radial-gradient(1.5px 1.5px at 10% 80%, rgba(232,200,116,0.7), transparent),
+      radial-gradient(1px 1px at 40% 90%, rgba(232,200,116,0.6), transparent),
+      radial-gradient(1.5px 1.5px at 92% 40%, rgba(232,200,116,0.8), transparent),
+      radial-gradient(1px 1px at 30% 60%, rgba(232,200,116,0.5), transparent);
+    background-repeat:no-repeat;
+    animation:twinkle 4s ease-in-out infinite;
+    pointer-events:none;
+    z-index:0;
+  }
+  /* Разделительная полоса с бриллиантом справа — точное восстановление самой первой версии */
+  .diamond-strip{
+    position:fixed; top:0; right:0;
+    width:calc(50vw - 320px); max-width:520px;
+    height:100vh;
+    background-image:url("assets/diamond-strip.jpg");
+    background-repeat:no-repeat; background-position:center; background-size:cover;
+    opacity:.65;
+    -webkit-mask-image:linear-gradient(to left, black 60%, transparent 100%);
+    mask-image:linear-gradient(to left, black 60%, transparent 100%);
+    pointer-events:none;
+    z-index:0;
+  }
+  .diamond-strip .tagline{
+    position:absolute; top:34px; left:0; right:0;
+    text-align:center;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--gold-bright); opacity:.7;
+  }
+  /* Левая полоса — только текст, без картинки, читаемого размера */
+  .diamond-strip-left{
+    position:fixed; top:0; left:0;
+    width:calc(50vw - 320px); max-width:520px;
+    height:100vh;
+    background:linear-gradient(180deg, #081a13 0%, #0c2620 55%, #05130d 100%);
+    pointer-events:none;
+    z-index:0;
+    display:flex; align-items:flex-end; justify-content:center;
+  }
+  .diamond-strip-left .leftslogan{
+    padding:0 40px 90px;
+    text-align:center;
+    font-family:'Georgia','Iowan Old Style',serif; font-weight:600;
+    text-transform:uppercase; letter-spacing:.04em;
+    font-size:23px; line-height:1.45; color:var(--gold-bright);
+  }
+  @media (max-width: 980px){
+    .diamond-strip{ display:none; }
+    .diamond-strip-left{ display:none; }
+  }
+  .wrap{max-width:640px; margin:0 auto; padding:28px 20px 100px; position:relative; z-index:1;}
+  .langbar{ display:flex; justify-content:center; gap:6px; margin-bottom:26px; flex-wrap:wrap; }
+  .langbtn{
+    font-family:'Helvetica Neue', Arial, sans-serif; font-size:11px; letter-spacing:.05em;
+    color:var(--muted); background:transparent; border:1px solid var(--line);
+    padding:6px 10px; cursor:pointer; border-radius:2px;
+  }
+  .langbtn.active{ color:var(--bg); background:var(--gold-bright); border-color:var(--gold-bright); }
+  .eyebrow{
+    font-family:'Helvetica Neue', Arial, sans-serif; letter-spacing:.22em; text-transform:uppercase;
+    font-size:11px; color:var(--gold); text-align:center; margin-bottom:18px;
+  }
+  h1{ text-align:center; font-weight:400; font-size:30px; line-height:1.28; letter-spacing:.01em; }
+  h1 em{ font-style:italic; color:var(--gold-bright); }
+  .hook{
+    text-align:center; color:#dfe6df; font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:14.5px; line-height:1.7; max-width:480px; margin:18px auto 10px;
+  }
+  .socialproof{
+    text-align:center; font-family:'Helvetica Neue', Arial, sans-serif; font-size:12.5px;
+    color:var(--gold); letter-spacing:.03em; margin:0 auto 28px; max-width:440px;
+  }
+  .explainer{
+    text-align:center; color:#c7d1c9; font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:13.5px; line-height:1.65; max-width:460px; margin:0 auto 34px;
+    padding-top:22px; border-top:1px solid var(--line);
+  }
+  .explainer b{ color:var(--gold-bright); font-weight:600; }
+  .trustblock{
+    text-align:center; color:var(--gold); font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:13px; line-height:1.6; max-width:440px; margin:0 auto 36px; font-style:italic;
+  }
+  .card{
+    background:var(--bg2); border:1px solid var(--line); border-radius:2px; padding:32px 28px; position:relative;
+    box-shadow: 0 24px 60px -20px rgba(0,0,0,0.6), 0 0 40px -10px rgba(201,162,75,0.08);
+  }
+  .card::before{ content:""; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg, transparent, var(--gold), transparent); }
+  label{
+    display:block; font-family:'Helvetica Neue', Arial, sans-serif; font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--muted); margin:0 0 8px;
+  }
+  .field{margin-bottom:20px;}
+  .field-hint{
+    font-family:'Helvetica Neue', Arial, sans-serif; font-size:10.5px; letter-spacing:0; text-transform:none; color:#5c6b62;
+  }
+  .form-note{
+    font-family:'Helvetica Neue', Arial, sans-serif; font-size:12px; color:var(--gold);
+    text-align:center; margin-bottom:20px; padding-bottom:16px; border-bottom:1px dashed var(--line);
+  }
+  .gender-row{ display:flex; gap:20px; padding:8px 2px; }
+  .gender-option{
+    display:flex; align-items:center; gap:8px; cursor:pointer;
+    font-family:'Helvetica Neue', Arial, sans-serif; font-size:15px; color:var(--ink);
+  }
+  .gender-option input{ accent-color:var(--gold); width:16px; height:16px; }
+  input[type=text], input[type=date]{
+    width:100%; background:transparent; border:none; border-bottom:1px solid var(--line);
+    color:var(--ink); font-family:'Helvetica Neue', Arial, sans-serif; font-size:16px; padding:10px 2px;
+    outline:none; transition:border-color .2s;
+  }
+  input:focus{ border-bottom-color:var(--gold); }
+  input::placeholder{ color:#5c6b62; }
+  .phone-row{ display:flex; gap:10px; align-items:flex-end; }
+  .dob-row{ display:flex; gap:10px; }
+  .dob-row select{
+    background:transparent; border:none; border-bottom:1px solid var(--line);
+    color:var(--ink); font-family:'Helvetica Neue', Arial, sans-serif; font-size:16px;
+    padding:10px 2px; outline:none; flex:1; min-width:0;
+  }
+  .dob-row select option{ background:var(--bg2); color:var(--ink); }
+  #countrySelect{
+    background:transparent; border:none; border-bottom:1px solid var(--line);
+    color:var(--ink); font-family:'Helvetica Neue', Arial, sans-serif; font-size:13px;
+    padding:10px 2px; outline:none; max-width:120px;
+  }
+  #countrySelect option{ background:var(--bg2); color:var(--ink); }
+  .flag-box{ font-size:22px; padding-bottom:10px; min-width:34px; text-align:center; }
+  .phone-meta{ font-family:'Helvetica Neue', Arial, sans-serif; font-size:11.5px; color:var(--gold); margin-top:6px; min-height:14px; }
+  button.primary{
+    width:100%; margin-top:8px; background:linear-gradient(180deg, var(--gold-bright), var(--gold));
+    color:#14231b; border:none; padding:16px; font-family:'Helvetica Neue', Arial, sans-serif; font-weight:700;
+    font-size:14px; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; border-radius:1px;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  button.primary:hover{ transform:translateY(-1px); box-shadow:0 8px 24px rgba(201,162,75,0.25); }
+  button.primary:disabled{ opacity:.4; cursor:not-allowed; transform:none; box-shadow:none; }
+  .error{ color:var(--danger); font-family:'Helvetica Neue', Arial, sans-serif; font-size:12.5px; margin-top:8px; display:none;}
+  #resultSection{ display:none; margin-top:28px; }
+  .teaser{ background:var(--bg2); border:1px solid var(--line); padding:28px 24px; }
+  .teaser .tag{ font-family:'Helvetica Neue', Arial, sans-serif; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+  .hook-block{ line-height:1.8; font-size:15.5px; color:#e6ece5; }
+  .hook-block p{ margin-bottom:12px; }
+  .pay-box{ text-align:center; margin-top:22px; padding-top:22px; border-top:1px dashed var(--line); }
+  .payment-status{
+    margin-top:16px; padding:14px; text-align:center;
+    font-family:'Helvetica Neue', Arial, sans-serif; font-size:13px; color:var(--gold-bright);
+    background:rgba(232,200,116,0.07); border:1px dashed var(--gold);
+  }
+  .payment-status button{
+    display:block; margin:10px auto 0; padding:8px 18px; background:var(--gold);
+    border:none; color:var(--bg); font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:12px; cursor:pointer;
+  }
+  .discount-badge{
+    display:inline-block; background:rgba(201,162,75,0.15); color:var(--gold-bright);
+    font-family:'Helvetica Neue', Arial, sans-serif; font-size:11px; letter-spacing:.08em;
+    text-transform:uppercase; padding:5px 12px; margin-bottom:14px; border:1px solid var(--gold);
+  }
+  .price-old{ font-family:'Helvetica Neue', Arial, sans-serif; font-size:14px; color:#6b7d70; text-decoration:line-through; margin-right:6px; }
+  .price{ font-size:26px; color:var(--gold-bright); margin-bottom:2px; }
+  .price-usd{ font-family:'Helvetica Neue', Arial, sans-serif; font-size:13px; color:var(--muted); margin-bottom:16px;}
+  .countdown-label{ font-family:'Helvetica Neue', Arial, sans-serif; font-size:11px; color:var(--muted); letter-spacing:.05em; text-transform:uppercase; margin-bottom:4px; }
+  .countdown{ font-family:'Helvetica Neue', Arial, sans-serif; font-size:24px; font-weight:700; color:var(--gold-bright); letter-spacing:.05em; margin-bottom:18px; }
+  .consent-row{
+    display:flex; align-items:flex-start; gap:8px; text-align:left;
+    font-family:'Helvetica Neue', Arial, sans-serif; font-size:11.5px; color:var(--muted);
+    line-height:1.5; margin:0 0 16px;
+  }
+  .consent-row input{ margin-top:2px; flex-shrink:0; accent-color:var(--gold); }
+  .consent-row a{ color:var(--gold); text-decoration:underline; }
+  .full-report{ display:none; line-height:1.8; font-size:15.5px; }
+  .full-report h3{ font-weight:400; color:var(--gold-bright); margin:24px 0 8px; font-size:18.5px; }
+  .full-report p{ color:#dfe6df; }
+  .closing-block{
+    margin-top:32px; padding-top:24px; border-top:1px solid var(--line); text-align:center;
+  }
+  .closing-block p{
+    font-family:'Helvetica Neue', Arial, sans-serif; font-size:13px; color:var(--muted);
+    line-height:1.6; margin-bottom:16px;
+  }
+  .tg-link{
+    display:inline-block; color:var(--gold-bright); border:1px solid var(--gold);
+    font-family:'Helvetica Neue', Arial, sans-serif; font-size:13px; letter-spacing:.03em;
+    padding:12px 20px; text-decoration:none;
+  }
+  .care-box{
+    margin-top:30px; padding:22px; border:1px solid var(--gold); text-align:center;
+  }
+  .care-box p{ font-family:'Helvetica Neue', Arial, sans-serif; font-size:13.5px; color:var(--muted); line-height:1.6; margin-bottom:14px;}
+  button.ghost{
+    background:transparent; color:var(--gold-bright); border:1px solid var(--gold);
+    padding:12px 22px; font-family:'Helvetica Neue', Arial, sans-serif; font-size:12.5px;
+    letter-spacing:.06em; text-transform:uppercase; cursor:pointer;
+  }
+  footer{ text-align:center; margin-top:40px; font-family:'Helvetica Neue', Arial, sans-serif; font-size:11px; color:#516156; letter-spacing:.05em; }
+  .note{ font-family:'Helvetica Neue', Arial, sans-serif; font-size:11px; color:#5c6b62; text-align:center; margin-top:10px; }
+</style>
+</head>
+<body>
+<div class="diamond-strip-left" id="leftStrip"><div class="leftslogan" id="t_leftslogan">Измени цифры — изменишь реальность!</div></div>
+<div class="diamond-strip"><div class="tagline">Искусство жить в роскоши</div></div>
+<div class="wrap">
+
+  <div class="langbar" id="langBar"></div>
+
+  <div class="eyebrow" id="t_eyebrow">Luna Miller · Квантовый метод</div>
+  <h1 id="t_h1">Какой сценарий<br>прописан в <em>твоём номере</em>?</h1>
+  <p class="hook" id="t_hook">Номер телефона выдаётся строго по паспорту и привязан ко всей твоей жизни: к банкам, контактам, работе, бизнесу. Это не просто набор цифр — это программа, которую ты проживаешь снова и снова, каждый раз набирая, отвечая, оплачивая.</p>
+  <div class="socialproof" id="t_socialproof">Тысячи людей уже нашли ответ и изменили свою жизнь</div>
+  <div class="explainer" id="t_explainer">Твой номер телефона — не случайный набор цифр. Он выдан тебе один раз, навсегда привязан к паспорту и участвует в каждом звонке, переводе, сообщении. Он может быть <b>источником постоянных сбоев</b> — а может работать как <b>талисман удачи</b>, независимо от того, веришь ты в это или нет. Введи свои данные — и узнай, что именно закодировано в твоём номере.</div>
+  <div class="trustblock" id="t_trustblock">Мы не храним твои данные и ничего тебе не навязываем — ни рассылок, ни допродаж. Это сделано для одного: чтобы наконец ушёл вопрос «почему со мной так происходит?»</div>
+
+  <div class="card">
+    <div class="form-note" id="t_formnote">Вводи данные точно как в паспорте — от этого зависит точность расчёта.</div>
+    <div class="field">
+      <label id="l_lname">Фамилия</label>
+      <input type="text" id="lname" placeholder="Иванова">
+    </div>
+    <div class="field">
+      <label id="l_fname">Имя</label>
+      <input type="text" id="fname" placeholder="Анна">
+    </div>
+    <div class="field">
+      <label id="l_mname">Отчество</label> <span class="field-hint" id="t_mnamehint">· если есть в паспорте — заполни обязательно</span>
+      <input type="text" id="mname" placeholder="Сергеевна">
+    </div>
+    <div class="field">
+      <label id="l_dob">Дата рождения</label>
+      <div class="dob-row">
+        <select id="dobDay"><option value="">День</option></select>
+        <select id="dobMonth"><option value="" id="dobMonthDefault">Месяц</option></select>
+        <select id="dobYear"><option value="">Год</option></select>
+      </div>
+    </div>
+    <div class="field">
+      <label id="l_phone">Номер телефона</label>
+      <div class="phone-row">
+        <div class="flag-box" id="flagBox">🌍</div>
+        <select id="countrySelect"><option value="" id="countrySelectDefault">🌍 Выбери страну</option></select>
+        <input type="text" id="phone" placeholder="+7 916 123 45 67">
+      </div>
+      <div class="phone-meta" id="phoneMeta">&nbsp;</div>
+      <div class="error" id="phoneError">Не могу распознать номер — проверь код страны (+)</div>
+    </div>
+    <div class="field">
+      <label id="l_gender">Пол</label>
+      <div class="gender-row">
+        <label class="gender-option"><input type="radio" name="gender" value="male" id="genderMale"><span id="t_genderMale">Мужчина</span></label>
+        <label class="gender-option"><input type="radio" name="gender" value="female" id="genderFemale"><span id="t_genderFemale">Женщина</span></label>
+      </div>
+    </div>
+    <button class="primary" id="calcBtn" disabled>Узнать код номера</button>
+    <div class="note" id="t_datanote">Мы не сохраняем твои данные — они используются только для расчёта прямо в твоём браузере и никуда не передаются.</div>
+  </div>
+
+  <div id="resultSection">
+    <div class="teaser" id="teaserBlock">
+      <div class="tag" id="t_tag">Твой квантовый расклад найден</div>
+      <div class="hook-block" id="t_teaserText">
+        <p>Мы считали не просто цифры, а уникальные квантовые коды, зашитые в твоих данных и в твоём номере — и они складываются в сценарий, который ты проживаешь снова и снова: в деньгах, в отношениях, в делах.</p>
+        <p>Полная расшифровка — какой характер и какие возможности несёт этот номер, как он работает на реализацию и деньги, и какая персональная программа включается именно для тебя — открывается ниже.</p>
+      </div>
+      <div class="pay-box">
+        <div class="discount-badge" id="t_discountbadge">Специальное предложение · −78%</div>
+        <div class="price"><span class="price-old">$25</span>425 ₽</div>
+        <div class="price-usd" id="t_priceusd">≈ $5,5</div>
+        <div class="countdown-label" id="t_countdownlabel">Акция действует ещё:</div>
+        <div class="countdown" id="countdownTimer">24:00:00</div>
+        <label class="consent-row">
+          <input type="checkbox" id="consentCheckbox">
+          <span id="t_consenttext">Я согласен(на) с <a href="privacy-policy.html" id="link_privacy" target="_blank" rel="noopener">политикой конфиденциальности</a> и <a href="oferta.html" id="link_offer" target="_blank" rel="noopener">условиями оферты</a>, и даю <a href="consent.html" id="link_consent" target="_blank" rel="noopener">согласие на обработку персональных данных</a></span>
+        </label>
+        <button class="primary" id="payBtn" disabled>Получить полный расчёт</button>
+        <div class="note" id="t_paynote">Оплата защищена. После оплаты расшифровка откроется на этой же странице.</div>
+        <div class="payment-status" id="paymentStatusBox" style="display:none;"></div>
+      </div>
+    </div>
+    <div class="full-report" id="fullReport"></div>
+  </div>
+
+  <footer id="t_footer">© Luna Miller · Квантовый метод расчёта номера</footer>
+</div>
+
+<script>
+/* =========================================================
+   1. ТАБЛИЦА БУКВ → ЦИФРЫ
+   ========================================================= */
+const LETTER_MAP = {};
+[
+  ["1",["А","И","С","Ъ"]],["2",["Б","Й","Т","Ы"]],["3",["В","К","У","Ь"]],
+  ["4",["Г","Л","Ф","Э"]],["5",["Д","М","Х","Ю"]],["6",["Е","Н","Ц","Я"]],
+  ["7",["Ё","О","Ч"]],["8",["Ж","П","Ш"]],["9",["З","Р","Щ"]]
+].forEach(([d,letters]) => letters.forEach(l => LETTER_MAP[l] = d));
+
+/* =========================================================
+   2. СЛОВАРЬ КВАНТОВЫХ КОДОВ 0–100 (только смысл, без цифр наружу)
+   ========================================================= */
+const CODES = {
+0:"эффект полной пустоты и обнуления в этой части программы",
+1:"стремление всё делать самостоятельно, стартовую решительность, нежелание опираться на кого-то ещё",
+2:"постоянную потребность в партнёрстве и поддержке рядом",
+3:"мягкую женскую энергию и умение располагать к себе",
+4:"логику, устойчивость и мужскую стабильность — а в конце цепочки почти всегда торможение дел",
+5:"тепло семейных ценностей и стремление создавать уют вокруг себя",
+6:"обострённую интуицию и чувствительность к скрытому",
+7:"силу, защиту и лидерские качества — ощущение, что рядом есть незримая опора",
+8:"кармический обмен — что-то приходится отрабатывать, деньги словно утекают между пальцев",
+9:"мощный интеллект и стремление зарабатывать через труд и масштаб",
+10:"лёгкость в общении, умение находить лад с людьми и удачу",
+11:"яркий потенциал, но с риском зацикленности на себе и чрезмерной самостоятельности",
+12:"вечные весы — либо трудности с выбором, либо, наоборот, взвешенную рассудительность",
+13:"умение быстро действовать и мгновенно подстраиваться под обстоятельства",
+14:"дар легко находить общий язык с самыми разными людьми",
+15:"освобождение — но применительно к материальному, обычно нежелательный акцент",
+16:"гибкость и обострённую внутреннюю чуйку",
+17:"фарт и удачу, которая сопровождает почти все начинания",
+18:"умение вести за собой людей и выстраивать карьеру словом",
+19:"постоянную борьбу за место под солнцем и за ресурс",
+20:"богатство в широком смысле — не только деньги, но и семью, возможности, окружение",
+21:"нацеленность на семью и всё, что с ней связано",
+22:"лёгкость, артистизм, умение подстраиваться под любые условия",
+23:"успех, но только тот, что приходит честным путём",
+24:"тягу к красоте и любви — заработок через эту сферу",
+25:"прямую денежную программу, ориентацию на заработок",
+26:"один из самых тяжёлых акцентов — код, который обнуляет результат в материальном мире. Человек может действовать без остановки, вкладывать силы нон-стоп — а видимого результата в деньгах всё равно нет, будто усилия уходят в пустоту",
+27:"жизненную энергию и внутренний ресурс",
+28:"стабильный, устойчивый достаток без излишеств",
+29:"общее ощущение богатства и изобилия",
+30:"постоянную склонность решать чужие проблемы, часто в ущерб себе. Это работает как ресурс, а не как слив, только у тех, кто осознанно выбрал помогающую профессию — тогда именно это качество становится сильной стороной",
+31:"мужскую собранность; для женщины — риск нести всё на себе или зависеть от партнёра в деньгах",
+32:"финансовое развитие, карьеру, склонность к инвестициям",
+33:"нежелательный акцент — сплетни, жадность, избыточную гордыню",
+34:"желание быть лучшим, быть наверху во всём, что касается статуса",
+35:"ответственность за себя и других, внутреннюю дисциплину",
+36:"постоянный приток энергии и новых возможностей",
+37:"способность мягко договариваться и решать вопросы через тонкий подход",
+38:"ощущение собственной уникальности — риск оторваться от реальности",
+39:"гармонию с собой и миром, внутренний баланс",
+40:"постоянный неупорядоченный хаос в делах и жизни, нежелательный акцент",
+41:"стремление доводить всё до завершения и совершенства, новаторство",
+42:"ценность круга друзей и близких, щедрость",
+43:"код крупного заработка — настрой на перспективу и масштаб",
+44:"деградацию сил или постоянные болезни, нежелательный акцент",
+45:"энергии крупного продавца и делового масштаба",
+46:"эффективность — умение брать из потока только важное",
+47:"риск оказаться жертвой обмана или абьюзивных отношений, либо самому проявлять хитрость и склонность к авантюрам — эта грань подтверждается очень часто",
+48:"фундаментальность, прочную опору, тему недвижимости",
+49:"тему здоровья и долголетия, заработок через эту сферу",
+50:"самодостаточность — человеку хорошо в одиночестве, компания не обязательна",
+51:"обострённую интуицию вплоть до вещих предчувствий",
+52:"серьёзный профессиональный подход к любому делу",
+53:"доступ к глубинным, родовым знаниям",
+54:"благополучие и справедливость",
+55:"программу на семью, отношения и близость",
+56:"родовую программу нравственности, сложно идти против своих принципов",
+57:"тягу к эзотерике и сакральным знаниям",
+58:"постоянное обучение и готовность к глобальным переменам",
+59:"стремление довести всё до идеала, высокую концентрацию",
+60:"продуктивность и карьерный рост",
+61:"новаторство — стремление создавать и изобретать",
+62:"внутреннюю уравновешенность и собственный взгляд на вещи",
+63:"хорошую информированность в рабочих вопросах",
+64:"эффект «сам себя сглазил» — важно не говорить о планах раньше времени",
+65:"самодостаточность и способность концентрироваться на главном",
+66:"постоянные сомнения и внутренние искушения",
+67:"чистоту решений и экологичный подход к жизни",
+68:"стремление к правде и внутреннюю силу, порой зависимость от системы власти",
+69:"тягу к свободе без понимания, как именно её получить",
+70:"источник силы, который в этом контексте прочитывается как пустота",
+71:"импульсивность — решения на эмоциях без охлаждения головы",
+72:"быстрый результат и ускоренную самореализацию",
+73:"дар объединять людей вокруг общей идеи",
+74:"стремление быть в центре внимания и идти к цели",
+75:"стремление к идеалу, чёткость и перфекционизм",
+76:"предпринимательскую жилку — идеально для своего дела",
+77:"силу, власть и надёжную защиту",
+78:"свободу прежде всего — неприятие рамок и систем",
+79:"действия сейчас ради прочного будущего",
+80:"надменность и стремление подчинить себе всё вокруг",
+81:"склонность к интеллектуальному труду, а не физическому",
+82:"умение концентрироваться на главном и подчинять обстоятельства себе",
+83:"уверенность в себе и своих силах",
+84:"склонность к предсказаниям и вере в предопределённость",
+85:"кармические связи, которые приходят решать общие задачи",
+86:"жадность и присвоение чужих заслуг, нежелательный акцент",
+87:"ощущение несвободы и неудовлетворённости окружением",
+88:"программу зависимостей и утечки ресурса, нежелательный акцент",
+89:"сильную зависимость от работы, зацикленность на ней",
+90:"перекос в сторону работы в ущерб остальным сферам",
+91:"мощную энергию идти к цели напролом",
+92:"полную концентрацию на карьере и деле",
+93:"жертвенность — интересы других становятся выше своих",
+94:"развитие духа, творчества и тяги к познанию",
+95:"высокую выносливость и склонность к трудоголизму",
+96:"внутренний протест против системы, порой вынужденный",
+97:"чёткое видение цели и работу на будущее",
+98:"работу по душе, которая не всегда приносит деньги",
+99:"сильную денежную энергию через управление людьми и карьеру",
+100:"абсолютное совершенство и предел возможностей"
+};
+
+/* =========================================================
+   3. БАЗОВЫЕ ФУНКЦИИ РАСЧЁТА
+   ========================================================= */
+function transliterateLatinToCyrillic(str){
+  let s = str.toLowerCase();
+  // многобуквенные сочетания (звуки) — сначала они, чтобы не разбились на одиночные буквы
+  const DIGRAPHS = [
+    ['shch','щ'],['tsch','ч'],['sch','ш'],
+    ['sh','ш'],['ch','ч'],['ph','ф'],['th','т'],['ck','к'],
+    ['ng','нг'],['qu','кв'],['wh','в'],['oo','у'],['ee','и'],
+    ['zh','ж'],['kh','х'],['ts','ц'],
+    ['ya','я'],['yu','ю'],['yo','ё'],['ye','е']
+  ];
+  DIGRAPHS.forEach(([lat,cyr]) => { s = s.split(lat).join(cyr); });
+  const SINGLES = {a:'а',b:'б',c:'к',d:'д',e:'е',f:'ф',g:'г',h:'х',i:'и',j:'дж',k:'к',l:'л',m:'м',n:'н',o:'о',p:'п',q:'к',r:'р',s:'с',t:'т',u:'у',v:'в',w:'в',x:'кс',y:'й',z:'з'};
+  let result = '';
+  for(const ch of s){ result += SINGLES[ch] || ch; }
+  return result;
+}
+
+function textToDigits(str){
+  if(!str) return [];
+  let s = /[a-zA-Z]/.test(str) ? transliterateLatinToCyrillic(str) : str;
+  return s.toUpperCase().split('').map(ch => LETTER_MAP[ch]).filter(Boolean);
+}
+function cancelPairs(arr){
+  const counts = {};
+  arr.forEach(d => counts[d] = (counts[d]||0) + 1);
+  const seen = new Set();
+  const result = [];
+  arr.forEach(d => {
+    if(counts[d] % 2 === 1 && !seen.has(d)){
+      result.push(d);
+      seen.add(d);
+    }
+  });
+  return result;
+}
+function digitSum(arr){ return arr.reduce((a,d)=>a+parseInt(d,10),0); }
+
+function computePersonalCode(lastName, firstName, middleName, dobStr){
+  const lastDigits = cancelPairs(textToDigits(lastName));
+  const firstDigits = cancelPairs(textToDigits(firstName));
+  const middleDigits = middleName ? cancelPairs(textToDigits(middleName)) : [];
+  const dobDigits = cancelPairs((dobStr||'').replace(/\D/g,'').split(''));
+  const combined = [...lastDigits, ...firstDigits, ...middleDigits, ...dobDigits];
+  return cancelPairs(combined); // финальный личный код
+}
+
+function getWorkingDigits(nationalNumber){
+  const digits = nationalNumber.replace(/\D/g,'');
+  if(digits.length <= 7) return digits;
+  return digits.slice(-7); // MVP-допущение: последние 7 цифр = рабочий ряд
+}
+
+function narrativeFromDigits(digits){
+  // Слой 1: уникальные одиночные цифры + уникальные соседние пары, без показа цифр
+  const seenSingles = new Set();
+  const singleTexts = [];
+  digits.split('').forEach(d => {
+    if(!seenSingles.has(d)){
+      seenSingles.add(d);
+      if(CODES[d]) singleTexts.push(CODES[d]);
+    }
+  });
+  const seenPairs = new Set();
+  const pairTexts = [];
+  for(let i=0;i<digits.length-1;i++){
+    const pairVal = parseInt(digits.slice(i,i+2),10);
+    const key = String(pairVal);
+    if(!seenPairs.has(key)){
+      seenPairs.add(key);
+      if(CODES[pairVal]) pairTexts.push(CODES[pairVal]);
+    }
+  }
+  return {singleTexts, pairTexts};
+}
+
+const NEGATIVE_PAIRS = ["15","26","33","40","44","47","64","66","69","86","88","93","96"];
+
+const POSITIVE_LABELS = {
+  "43":"код миллионера",
+  "45":"код миллиардера",
+  "20":"код богатства",
+  "29":"код изобилия",
+  "99":"код денежной силы",
+  "34":"код лучшего",
+  "72":"код путешественника",
+  "75":"код реализации желаемого",
+  "37":"код умения договариваться"
+};
+
+function detectPositives(working){
+  const positives = [];
+  const hasZero = working.includes('0');
+  const foundPositive = [];
+  const seen = new Set();
+  for(let i=0;i<working.length-1;i++){
+    const pair = working.slice(i,i+2);
+    if(POSITIVE_LABELS[pair] && !seen.has(pair)){
+      seen.add(pair);
+      foundPositive.push(pair);
+    }
+  }
+  foundPositive.forEach(p => {
+    const label = POSITIVE_LABELS[p];
+    const meaning = CODES[parseInt(p,10)];
+    const meaningCapped = meaning ? meaning.charAt(0).toUpperCase() + meaning.slice(1) : '';
+    let text = `Поздравляем — в твоём номере есть ${label}! ${meaningCapped}.`;
+    if(!hasZero){
+      text += " Обнуляющих кодов рядом нет — значит, этот потенциал открыт полностью: можно смело выходить на новый масштаб, масштабировать свои способности через людей и использовать этот ресурс в полную силу.";
+    } else {
+      text += " К сожалению, в номере есть и обнуляющий код — он не даёт этому потенциалу раскрыться в полную силу, пока не будет проработан.";
+    }
+    positives.push(text);
+  });
+
+  const back4 = working.slice(-4);
+  const nineCountBack = (back4.match(/9/g) || []).length;
+  if(nineCountBack >= 1){
+    let text = "Поздравляем — в денежной части номера есть код реализации: возможность воплощать себя через знания, труд и умение управлять другими людьми.";
+    if(nineCountBack >= 2){
+      text += " Таких кодов в номере несколько — эта возможность даётся тебе ещё сильнее.";
+    }
+    if(!hasZero){
+      text += " Обнуляющих кодов рядом нет — потенциал открыт полностью.";
+    } else {
+      text += " К сожалению, в номере есть и обнуляющий код — он не даёт этому потенциалу раскрыться в полную силу, пока не будет проработан.";
+    }
+    positives.push(text);
+  }
+  return positives;
+}
+
+function detectMarkers(working, gender){
+  const markers = [];
+  const back4 = working.slice(-4);
+  const front = working.slice(0, working.length-4);
+  let hasHardNegative = false;
+
+  if(working.includes('0')){
+    markers.push("В номере есть код обнуления. Он действует без разбора — обнуляет и хорошее, и плохое. Даже если остальная программа номера гармоничная, результат по ней будет ощущаться слабее, чем должен: часть эффекта просто гасится этим кодом.");
+    hasHardNegative = true;
+  }
+  if(front.includes('8')){
+    markers.push("В начальной части номера есть код повторяющейся кармы: те же самые нерешённые ситуации с людьми — конфликты, зависимости, незакрытые долги друг перед другом — будут возвращаться снова и снова, пока не будут проработаны осознанно.");
+    hasHardNegative = true;
+  }
+  if(back4.includes('8')){
+    markers.push("В денежной части номера есть код утечки: деньги приходят, но физически не остаются — уходят на штрафы, форс-мажоры, непредвиденные траты. Даже при видимом масштабе дел — своём деле, крупных оборотах — на руках регулярно оказывается меньше, чем должно быть по факту.");
+    hasHardNegative = true;
+  }
+  const eightCount = (working.match(/8/g) || []).length;
+  if(eightCount >= 2){
+    markers.push("В номере есть код устойчивой зависимости — это уже не разовая утечка, а закреплённый паттерн. Зависимость может быть любой: от вредных привычек, от отношений и людей, от работы, от конкретных ситуаций, из которых сложно выйти самостоятельно, или чисто психологическая — ощущение, что ты не можешь повлиять на происходящее. Стоит присмотреться, где именно это проявляется у тебя, и не игнорировать это.");
+    hasHardNegative = true;
+  }
+  if(working[working.length-1] === '4'){
+    markers.push("Номер заканчивается кодом торможения — дела и процессы идут медленнее, чем могли бы.");
+  }
+
+  const threeCount = (working.match(/3/g) || []).length;
+  if(threeCount >= 3 && gender === 'male'){
+    markers.push("В номере много кода женской энергии — для мужчины это означает мягкость характера и склонность решать свои вопросы через женщин, полагаться на них в делах, вместо того чтобы действовать самостоятельно.");
+  }
+
+  const sixCount = (working.match(/6/g) || []).length;
+  if(sixCount >= 2){
+    markers.push("В номере больше одного кода тайны — вокруг тебя часто остаётся что-то недосказанное или скрытое. Это может быть как чужие секреты рядом с тобой, так и твоя собственная склонность не договаривать до конца.");
+  }
+
+  if(working.includes('22')){
+    markers.push("В номере есть код двойственности — раздвоенность мышления, ощущение, что одна часть тебя тянет в одну сторону, а другая в противоположную, особенно в решениях.");
+  }
+
+  const fiveCount = (working.match(/5/g) || []).length;
+  if(fiveCount >= 3){
+    let fiveText = "В номере много кода семьи — ты по-настоящему семейный человек, с мягким характером.";
+    if(gender === 'male'){
+      fiveText += " У мужчины это часто означает, что женщины в его жизни имеют над ним сильное влияние — им нетрудно вести его за собой.";
+    }
+    markers.push(fiveText);
+  }
+
+  const oneCount = (working.match(/1/g) || []).length;
+  if(oneCount >= 3){
+    let oneText = "В номере много кода единоличности — сильно развитое собственное «я», стремление всё делать самому и не полагаться на других.";
+    if(gender === 'female'){
+      oneText += " У женщины это часто означает, что приходится тащить всё на себе в одиночку, без поддержки, как ломовая лошадь.";
+    }
+    markers.push(oneText);
+  }
+
+  if(working.includes('67') && gender === 'female'){
+    markers.push("В номере есть противоречивый код: с одной стороны — чистота и целомудрие, с другой — из-за этого же кода тебя реже замечают, и выстроить отношения может быть сложнее, чем хотелось бы.");
+  }
+
+  const foundPairs = [];
+  const seenPairs = new Set();
+  for(let i=0;i<working.length-1;i++){
+    const pair = working.slice(i,i+2);
+    if(NEGATIVE_PAIRS.includes(pair) && !seenPairs.has(pair)){
+      seenPairs.add(pair);
+      foundPairs.push(pair);
+    }
+  }
+  if(foundPairs.length > 0){
+    foundPairs.forEach(p => {
+      const meaning = CODES[parseInt(p,10)];
+      if(meaning) markers.push(`В номере есть ещё один тяжёлый код: ${meaning}.`);
+    });
+    hasHardNegative = true;
+  }
+
+  if(hasHardNegative){
+    markers.unshift("Твой номер телефона содержит один из самых сильных кодов, требующих внимания. Разберём, что именно он значит, и что с этим делать.");
+    markers.push("Важно понимать: такие коды перебивают общую программу — даже гармоничный итоговый расклад будет реализовываться слабее, в урезанном виде, либо с постоянными препятствиями. Это не повод паниковать, но повод отнестись к номеру осознанно: понимать, что именно он забирает, и по возможности прорабатывать эти ситуации, а не игнорировать их. Если сценарии — финансовое обнуление, повторяющиеся конфликты, одиночество или зависимость — узнаются и повторяются часто, мы рекомендуем задуматься о смене номера, чтобы выйти из этого цикла.");
+  }
+
+  return markers;
+}
+
+function analyzeFull(working, personalCode, gender){
+  const back4 = working.slice(-4);
+  const front = working.slice(0, working.length-4);
+  const sumFront = digitSum(front.split(''));
+  const sumBack = digitSum(back4.split(''));
+  const total = sumFront + sumBack;
+
+  const narrative = narrativeFromDigits(working);
+  const markers = detectMarkers(working, gender);
+  const positives = detectPositives(working);
+
+  const phoneRemainder = cancelPairs(working.split(''));
+  const combined = [...personalCode, ...phoneRemainder];
+  const finalArr = cancelPairs(combined);
+  const finalSum = finalArr.length ? digitSum(finalArr) : 0;
+
+  return {sumFront, sumBack, total, narrative, finalSum, markers, positives};
+}
+
+/* =========================================================
+   4. СОБСТВЕННАЯ ТАБЛИЦА КОДОВ СТРАН (без внешних подключений)
+   ========================================================= */
+const CALLING_CODES = {
+  "1":"US","7":"RU","20":"EG","27":"ZA","30":"GR","31":"NL","32":"BE","33":"FR","34":"ES","36":"HU",
+  "39":"IT","40":"RO","41":"CH","43":"AT","44":"GB","45":"DK","46":"SE","47":"NO","48":"PL","49":"DE",
+  "51":"PE","52":"MX","53":"CU","54":"AR","55":"BR","56":"CL","57":"CO","58":"VE","60":"MY","61":"AU",
+  "62":"ID","63":"PH","64":"NZ","65":"SG","66":"TH","81":"JP","82":"KR","84":"VN","86":"CN","90":"TR",
+  "91":"IN","92":"PK","93":"AF","94":"LK","95":"MM","98":"IR",
+  "211":"SS","212":"MA","213":"DZ","216":"TN","218":"LY","220":"GM","221":"SN","234":"NG","254":"KE",
+  "255":"TZ","256":"UG","263":"ZW","351":"PT","352":"LU","353":"IE","354":"IS","355":"AL","356":"MT",
+  "357":"CY","358":"FI","359":"BG","370":"LT","371":"LV","372":"EE","373":"MD","374":"AM","375":"BY",
+  "376":"AD","377":"MC","378":"SM","380":"UA","381":"RS","382":"ME","385":"HR","386":"SI","387":"BA",
+  "420":"CZ","421":"SK","423":"LI","502":"GT","503":"SV","504":"HN","505":"NI","506":"CR","507":"PA",
+  "509":"HT","590":"GP","591":"BO","592":"GY","593":"EC","594":"GF","595":"PY","597":"SR","598":"UY",
+  "599":"CW","670":"TL","673":"BN","674":"NR","675":"PG","676":"TO","677":"SB","679":"FJ","680":"PW",
+  "685":"WS","686":"KI","687":"NC","688":"TV","689":"PF","850":"KP","852":"HK","853":"MO","855":"KH",
+  "856":"LA","880":"BD","886":"TW","960":"MV","961":"LB","962":"JO","963":"SY","964":"IQ","965":"KW",
+  "966":"SA","967":"YE","968":"OM","970":"PS","971":"AE","972":"IL","973":"BH","974":"QA","975":"BT",
+  "976":"MN","977":"NP","992":"TJ","993":"TM","994":"AZ","995":"GE","996":"KG","998":"UZ"
+};
+
+function parsePhoneManual(rawVal){
+  const digits = rawVal.replace(/\D/g,'');
+  if(digits.length < 6) return null;
+  for(const len of [3,2,1]){
+    const candidate = digits.slice(0,len);
+    if(CALLING_CODES[candidate]){
+      return { iso2: CALLING_CODES[candidate], callingCode: candidate, nationalDigits: digits.slice(len) };
+    }
+  }
+  return null;
+}
+
+function countryCodeToFlag(iso2){
+  if(!iso2) return '🌍';
+  return iso2.toUpperCase().replace(/./g, ch => String.fromCodePoint(127397 + ch.charCodeAt()));
+}
+
+/* =========================================================
+   5. UI WIRING
+   ========================================================= */
+const phoneInput = document.getElementById('phone');
+const flagBox = document.getElementById('flagBox');
+const phoneMeta = document.getElementById('phoneMeta');
+const phoneError = document.getElementById('phoneError');
+const calcBtn = document.getElementById('calcBtn');
+const paymentStatusBox = document.getElementById('paymentStatusBox');
+
+const POPULAR_COUNTRIES = [
+  {code:"7", iso2:"RU", name:"Russia"},
+  {code:"7", iso2:"KZ", name:"Kazakhstan"},
+  {code:"375", iso2:"BY", name:"Belarus"},
+  {code:"380", iso2:"UA", name:"Ukraine"},
+  {code:"995", iso2:"GE", name:"Georgia"},
+  {code:"374", iso2:"AM", name:"Armenia"},
+  {code:"994", iso2:"AZ", name:"Azerbaijan"},
+  {code:"998", iso2:"UZ", name:"Uzbekistan"},
+  {code:"992", iso2:"TJ", name:"Tajikistan"},
+  {code:"996", iso2:"KG", name:"Kyrgyzstan"},
+  {code:"1", iso2:"US", name:"USA / Canada"},
+  {code:"44", iso2:"GB", name:"United Kingdom"},
+  {code:"49", iso2:"DE", name:"Germany"},
+  {code:"33", iso2:"FR", name:"France"},
+  {code:"34", iso2:"ES", name:"Spain"},
+  {code:"39", iso2:"IT", name:"Italy"},
+  {code:"351", iso2:"PT", name:"Portugal"},
+  {code:"31", iso2:"NL", name:"Netherlands"},
+  {code:"41", iso2:"CH", name:"Switzerland"},
+  {code:"48", iso2:"PL", name:"Poland"},
+  {code:"66", iso2:"TH", name:"Thailand"},
+  {code:"62", iso2:"ID", name:"Indonesia"},
+  {code:"84", iso2:"VN", name:"Vietnam"},
+  {code:"86", iso2:"CN", name:"China"},
+  {code:"91", iso2:"IN", name:"India"},
+  {code:"971", iso2:"AE", name:"UAE"},
+  {code:"90", iso2:"TR", name:"Turkey"},
+  {code:"972", iso2:"IL", name:"Israel"},
+  {code:"55", iso2:"BR", name:"Brazil"},
+  {code:"52", iso2:"MX", name:"Mexico"},
+  {code:"61", iso2:"AU", name:"Australia"}
+];
+
+const dobDaySelect = document.getElementById('dobDay');
+for(let d=1; d<=31; d++){
+  const opt = document.createElement('option');
+  opt.value = String(d).padStart(2,'0');
+  opt.textContent = d;
+  dobDaySelect.appendChild(opt);
+}
+const dobYearSelect = document.getElementById('dobYear');
+const currentYear = new Date().getFullYear();
+for(let y=currentYear; y>=currentYear-100; y--){
+  const opt = document.createElement('option');
+  opt.value = String(y);
+  opt.textContent = y;
+  dobYearSelect.appendChild(opt);
+}
+const MONTH_NAMES = {
+  ru: ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"],
+  en: ["January","February","March","April","May","June","July","August","September","October","November","December"],
+  es: ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"],
+  pt: ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"],
+  de: ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"],
+  zh: ["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"]
+};
+function populateMonths(langCode){
+  const select = document.getElementById('dobMonth');
+  const currentValue = select.value;
+  select.innerHTML = '';
+  const defaultOpt = document.createElement('option');
+  defaultOpt.value = '';
+  defaultOpt.id = 'dobMonthDefault';
+  select.appendChild(defaultOpt);
+  (MONTH_NAMES[langCode] || MONTH_NAMES.ru).forEach((name, i) => {
+    const opt = document.createElement('option');
+    opt.value = String(i+1).padStart(2,'0');
+    opt.textContent = name;
+    select.appendChild(opt);
+  });
+  select.value = currentValue;
+}
+
+const countrySelect = document.getElementById('countrySelect');
+POPULAR_COUNTRIES.forEach(c => {
+  const opt = document.createElement('option');
+  opt.value = c.code;
+  opt.textContent = `${countryCodeToFlag(c.iso2)} ${c.name} +${c.code}`;
+  countrySelect.appendChild(opt);
+});
+countrySelect.addEventListener('change', () => {
+  if(!countrySelect.value) return;
+  phoneInput.value = '+' + countrySelect.value + ' ';
+  phoneInput.dispatchEvent(new Event('input'));
+  phoneInput.focus();
+});
+
+let workingDigits = null;
+
+phoneInput.addEventListener('input', () => {
+  const val = phoneInput.value.trim();
+  phoneError.style.display = 'none';
+  calcBtn.disabled = true;
+  workingDigits = null;
+  if(!val){ flagBox.textContent = '🌍'; phoneMeta.innerHTML='&nbsp;'; return; }
+
+  const parsed = parsePhoneManual(val);
+  if(parsed && parsed.nationalDigits.length >= 6){
+    flagBox.textContent = countryCodeToFlag(parsed.iso2);
+    workingDigits = getWorkingDigits(parsed.nationalDigits);
+    phoneMeta.textContent = `${parsed.iso2} · код страны +${parsed.callingCode}`;
+    calcBtn.disabled = false;
+  } else {
+    flagBox.textContent = '❓';
+    phoneMeta.innerHTML = '&nbsp;';
+    if(val.length > 6) phoneError.style.display = 'block';
+  }
+});
+
+const resultSection = document.getElementById('resultSection');
+const teaserBlock = document.getElementById('teaserBlock');
+const fullReport = document.getElementById('fullReport');
+const payBtn = document.getElementById('payBtn');
+const consentCheckbox = document.getElementById('consentCheckbox');
+
+function updatePayBtnState(){
+  payBtn.disabled = !(lastAnalysis && consentCheckbox.checked);
+}
+consentCheckbox.addEventListener('change', updatePayBtnState);
+
+let lastAnalysis = null;
+
+calcBtn.addEventListener('click', () => {
+  if(!workingDigits) return;
+  const lname = document.getElementById('lname').value;
+  const fname = document.getElementById('fname').value;
+  const mname = document.getElementById('mname').value;
+  const dobDay = document.getElementById('dobDay').value;
+  const dobMonth = document.getElementById('dobMonth').value;
+  const dobYear = document.getElementById('dobYear').value;
+  const dob = (dobDay && dobMonth && dobYear) ? `${dobYear}-${dobMonth}-${dobDay}` : '';
+  const genderInput = document.querySelector('input[name="gender"]:checked');
+  const gender = genderInput ? genderInput.value : null;
+
+  const personalCode = computePersonalCode(lname, fname, mname, dob);
+  lastAnalysis = analyzeFull(workingDigits, personalCode, gender);
+  updatePayBtnState();
+
+  resultSection.style.display = 'block';
+  teaserBlock.style.display = 'block';
+  fullReport.style.display = 'none';
+  resultSection.scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+// Ссылка на оплату в Продамусе — вставить сюда после получения от Луны
+const PRODAMUS_PAYMENT_URL = "https://payform.ru/bqc6x8F/";
+
+function revealFullReport(){
+  if(!lastAnalysis) return;
+  const {sumFront, sumBack, total, narrative, finalSum, markers, positives} = lastAnalysis;
+  const fname = document.getElementById('fname').value || 'Вы';
+
+  function joinList(arr){
+    const items = arr.filter(Boolean);
+    if(items.length === 0) return '';
+    if(items.length === 1) return items[0];
+    return items.slice(0, -1).join(', ') + ' и ' + items[items.length - 1];
+  }
+  function cap(s){
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+  }
+  function classify(text){
+    if(/деньг|заработ|финанс|долг|достат|богат|кредит|капитал|бизнес|доход|денежн|продав|карьер/i.test(text)) return 'money';
+    if(/семь|отношени|партнёр|близост|любов|друз|людь|мужчин|женщин|брак|окруж|компани/i.test(text)) return 'relationships';
+    return 'character';
+  }
+
+  const allNarrative = [...narrative.singleTexts, ...narrative.pairTexts];
+  const grouped = {money:[], relationships:[], character:[]};
+  const seenText = new Set();
+  allNarrative.forEach(t => {
+    if(!t || seenText.has(t)) return;
+    seenText.add(t);
+    grouped[classify(t)].push(t);
+  });
+
+  const themedParagraphs = [
+    grouped.money.length ? `<p><b>В деньгах и реализации:</b> ${cap(joinList(grouped.money))}.</p>` : '',
+    grouped.relationships.length ? `<p><b>В отношениях и с людьми:</b> ${cap(joinList(grouped.relationships))}.</p>` : '',
+    grouped.character.length ? `<p><b>В характере и возможностях:</b> ${cap(joinList(grouped.character))}.</p>` : '',
+  ].join('');
+
+  const positivesHtml = positives.length
+    ? `<h3>Сильная сторона номера</h3>${positives.map(m => `<p>${m}</p>`).join('')}`
+    : '';
+  const markersHtml = markers.length
+    ? `<h3>Что важно знать</h3>${markers.map(m => `<p>${m}</p>`).join('')}`
+    : '';
+
+  fullReport.innerHTML = `
+    <h3>Про что твой номер?</h3>
+    ${themedParagraphs}
+
+    <h3>Характер и возможности</h3>
+    <p>${cap(CODES[sumFront] || "уникальное индивидуальное сочетание")}.</p>
+
+    <h3>Реализация и деньги</h3>
+    <p>${cap(CODES[sumBack] || "уникальное индивидуальное сочетание")}.</p>
+
+    <h3>Общая программа номера</h3>
+    <p>${cap(CODES[total] || "сложная многосоставная программа")}.</p>
+
+    ${positivesHtml}
+    ${markersHtml}
+
+    <h3>Персональная программа для тебя</h3>
+    <p>${fname}: ${CODES[finalSum] || "уникальная персональная программа, которая требует индивидуальной трактовки"}. Это работает на тебя каждый раз, когда ты звонишь, отвечаешь на сообщения или совершаешь операции с привязкой к этому номеру.</p>
+
+    <div class="closing-block">
+      <p>Сохрани эту страницу — сможешь вернуться и проверить, как будет работать для тебя другой номер, если решишь его сменить. Поделись с близкими — пусть тоже узнают.</p>
+      <a href="https://t.me/secretcode9" id="link_telegram" target="_blank" rel="noopener" class="tg-link">Остались вопросы? Напиши нам в Telegram →</a>
+    </div>
+  `;
+  teaserBlock.style.display = 'none';
+  fullReport.style.display = 'block';
+  fullReport.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+const FUNCTION_URL = '/.netlify/functions/prodamus-webhook';
+const PENDING_ORDER_KEY = 'quantumPendingOrder';
+
+function saveOrderLocally(orderId){
+  const data = {
+    orderId,
+    lname: document.getElementById('lname').value,
+    fname: document.getElementById('fname').value,
+    mname: document.getElementById('mname').value,
+    dobDay: document.getElementById('dobDay').value,
+    dobMonth: document.getElementById('dobMonth').value,
+    dobYear: document.getElementById('dobYear').value,
+    phone: document.getElementById('phone').value,
+    gender: (document.querySelector('input[name="gender"]:checked') || {}).value || '',
+    savedAt: Date.now(),
+  };
+  localStorage.setItem(PENDING_ORDER_KEY, JSON.stringify(data));
+}
+
+function clearOrderLocally(){
+  localStorage.removeItem(PENDING_ORDER_KEY);
+}
+
+async function checkOrderPaid(orderId){
+  try {
+    const res = await fetch(`${FUNCTION_URL}?order_id=${encodeURIComponent(orderId)}`);
+    if(!res.ok) return false;
+    const json = await res.json();
+    return !!json.paid;
+  } catch(e){
+    return false;
+  }
+}
+
+function restoreFormFromSaved(data){
+  document.getElementById('lname').value = data.lname || '';
+  document.getElementById('fname').value = data.fname || '';
+  document.getElementById('mname').value = data.mname || '';
+  document.getElementById('dobDay').value = data.dobDay || '';
+  document.getElementById('dobMonth').value = data.dobMonth || '';
+  document.getElementById('dobYear').value = data.dobYear || '';
+  document.getElementById('phone').value = data.phone || '';
+  if(data.gender === 'male') document.getElementById('genderMale').checked = true;
+  if(data.gender === 'female') document.getElementById('genderFemale').checked = true;
+  phoneInput.dispatchEvent(new Event('input'));
+}
+
+async function checkPendingOrderOnLoad(){
+  const raw = localStorage.getItem(PENDING_ORDER_KEY);
+  if(!raw) return;
+  let data;
+  try { data = JSON.parse(raw); } catch(e){ clearOrderLocally(); return; }
+  if(!data.orderId) return;
+
+  paymentStatusBox.style.display = 'block';
+  paymentStatusBox.textContent = LANGS[currentLang].checkingPayment;
+
+  let attempts = 0;
+  const maxAttempts = 10;
+  const tryCheck = async () => {
+    attempts++;
+    const paid = await checkOrderPaid(data.orderId);
+    if(paid){
+      restoreFormFromSaved(data);
+      calcBtn.click();
+      setTimeout(() => {
+        revealFullReport();
+        clearOrderLocally();
+        paymentStatusBox.style.display = 'none';
+      }, 300);
+      return;
+    }
+    if(attempts < maxAttempts){
+      setTimeout(tryCheck, 3000);
+    } else {
+      paymentStatusBox.innerHTML = LANGS[currentLang].paymentNotFoundYet;
+      const retryBtn = document.getElementById('retryPaymentCheck');
+      if(retryBtn){
+        retryBtn.addEventListener('click', () => {
+          attempts = 0;
+          paymentStatusBox.textContent = LANGS[currentLang].checkingPayment;
+          tryCheck();
+        });
+      }
+    }
+  };
+  tryCheck();
+}
+
+payBtn.addEventListener('click', () => {
+  if(!lastAnalysis) return;
+  const orderId = 'q' + Date.now() + Math.random().toString(36).slice(2,8);
+  saveOrderLocally(orderId);
+  window.location.href = PRODAMUS_PAYMENT_URL + '?order_id=' + encodeURIComponent(orderId);
+});
+
+/* =========================================================
+   5. UI-ЯЗЫКИ (только интерфейс; текст расшифровки — RU, см. примечание в чате)
+   ========================================================= */
+const LANGS = {
+  ru: {flag:"🇷🇺", eyebrow:"Luna Miller · Квантовый метод",
+    h1:"Неудачи? Долги? Одиночество?<br><em>Что бы ты ни делал — всё мимо?</em>",
+    hook:"Устал выживать, а не жить? Результат не меняется, что бы ты ни делал. Узнай прямо сейчас причину, почему это происходит с тобой.",
+    lname:"Фамилия", fname:"Имя", mname:"Отчество", dob:"Дата рождения", phone:"Номер телефона",
+    gender:"Пол", genderMale:"Мужчина", genderFemale:"Женщина",
+    formnote:"Вводи данные точно как в паспорте — от этого зависит точность расчёта.",
+    mnamehint:"· если есть в паспорте — заполни обязательно",
+    selectCountry:"🌍 Выбери страну",
+    dobDay:"День", dobYear:"Год", dobMonth:"Месяц",
+    ph_lname:"Иванова", ph_fname:"Анна", ph_mname:"Сергеевна",
+    btn:"Узнать, что скрывает мой номер", tag:"Твой квантовый расклад найден", priceusd:"≈ $5,5", paynote:"Оплата защищена. После оплаты расшифровка откроется на этой же странице.",
+    socialproof:"Тысячи людей узнали причину и изменили свою жизнь",
+    discountbadge:"Специальное предложение · −78%", countdownlabel:"Акция действует ещё:",
+    consenttext:'Я согласен(на) с <a href="privacy-policy.html" id="link_privacy" target="_blank" rel="noopener">политикой конфиденциальности</a> и <a href="oferta.html" id="link_offer" target="_blank" rel="noopener">условиями оферты</a>, и даю <a href="consent.html" id="link_consent" target="_blank" rel="noopener">согласие на обработку персональных данных</a>',
+    datanote:"Мы не сохраняем твои данные — они используются только для расчёта прямо в твоём браузере и никуда не передаются.",
+    leftslogan:"Измени цифры — изменишь реальность!",
+    checkingPayment:"Проверяем оплату… страница обновится автоматически, никуда уходить не нужно.",
+    paymentNotFoundYet:"Оплата пока не подтверждена. Если ты уже оплатила — подожди немного (иногда подтверждение идёт до пары минут) и нажми кнопку ниже.<button id='retryPaymentCheck'>Проверить снова</button>",
+    explainer:"Твой номер телефона — не случайный набор цифр. Он может быть источником постоянных проблем, а может работать как талисман удачи — независимо от того, веришь ты в это или нет. Введи свои данные и узнай, какая программа зашита в твоём номере.",
+    trustblock:"Мы не храним твои данные и ничего тебе не навязываем — ни рассылок, ни допродаж. Это сделано для одного: чтобы наконец ушёл вопрос «почему со мной так происходит?»",
+    footer:"© Luna Miller · Квантовый метод расчёта номера"},
+  en: {flag:"🇬🇧", eyebrow:"Luna Miller · Quantum Method",
+    h1:"Bad luck? Debt? Loneliness?<br><em>Doing everything right — and still nothing works?</em>",
+    hook:"Tired of surviving instead of living? The result never changes, no matter what you do. Find out right now why this keeps happening to you.",
+    lname:"Last name", fname:"First name", mname:"Middle name", dob:"Date of birth", phone:"Phone number",
+    gender:"Gender", genderMale:"Male", genderFemale:"Female",
+    formnote:"Enter your details exactly as in your passport — this affects the accuracy of the calculation.",
+    mnamehint:"· if you have one in your passport — fill it in",
+    selectCountry:"🌍 Select country",
+    dobDay:"Day", dobYear:"Year", dobMonth:"Month",
+    ph_lname:"Smith", ph_fname:"John", ph_mname:"",
+    btn:"Reveal what my number hides", tag:"Your quantum reading is ready", priceusd:"≈ $5.5", paynote:"Payment is secure. The full reading unlocks on this page.",
+    socialproof:"Thousands have discovered the reason and changed their life",
+    discountbadge:"Special offer · −78%", countdownlabel:"Offer ends in:",
+    consenttext:'I agree to the <a href="privacy-policy.html" id="link_privacy" target="_blank" rel="noopener">privacy policy</a> and <a href="oferta.html" id="link_offer" target="_blank" rel="noopener">terms of service</a>, and consent to the <a href="consent.html" id="link_consent" target="_blank" rel="noopener">processing of my personal data</a>',
+    datanote:"We don't store your data — it's used only to calculate your result right in your browser and is never transmitted anywhere.",
+    leftslogan:"Change your numbers — change your reality!",
+    checkingPayment:"Checking your payment… the page will update automatically, no need to leave.",
+    paymentNotFoundYet:"Payment not confirmed yet. If you already paid — wait a bit (confirmation can take up to a couple of minutes) and click below.<button id='retryPaymentCheck'>Check again</button>",
+    explainer:"Your phone number isn't a random string of digits. It can be a source of constant problems, or work like a lucky charm — whether you believe in it or not. Enter your details and find out what program is coded into your number.",
+    trustblock:"We don't store your data and we won't push anything on you — no mailing lists, no upsells. This exists for one reason: so the question \"why does this keep happening to me?\" finally goes away.",
+    footer:"© Luna Miller · Quantum phone number method"},
+  es: {flag:"🇪🇸", eyebrow:"Luna Miller · Método Cuántico",
+    h1:"¿Mala suerte? ¿Deudas? ¿Soledad?<br><em>¿Haces de todo y nada funciona?</em>",
+    hook:"¿Cansado de sobrevivir en lugar de vivir? El resultado no cambia, hagas lo que hagas. Descubre ahora mismo por qué te está pasando esto.",
+    lname:"Apellido", fname:"Nombre", mname:"Segundo nombre", dob:"Fecha de nacimiento", phone:"Número de teléfono",
+    gender:"Género", genderMale:"Hombre", genderFemale:"Mujer",
+    formnote:"Ingresa tus datos exactamente como en tu pasaporte — de esto depende la precisión del cálculo.",
+    mnamehint:"· si aparece en tu pasaporte — complétalo",
+    selectCountry:"🌍 Elige tu país",
+    dobDay:"Día", dobYear:"Año", dobMonth:"Mes",
+    ph_lname:"García", ph_fname:"Carlos", ph_mname:"",
+    btn:"Descubrir qué esconde mi número", tag:"Tu lectura cuántica está lista", priceusd:"≈ $5.5", paynote:"Pago seguro. La lectura completa se abre en esta página.",
+    socialproof:"Miles de personas descubrieron la causa y cambiaron su vida",
+    discountbadge:"Oferta especial · −78%", countdownlabel:"La oferta termina en:",
+    consenttext:'Acepto la <a href="privacy-policy.html" id="link_privacy" target="_blank" rel="noopener">política de privacidad</a> y los <a href="oferta.html" id="link_offer" target="_blank" rel="noopener">términos del servicio</a>, y doy mi <a href="consent.html" id="link_consent" target="_blank" rel="noopener">consentimiento para el tratamiento de mis datos personales</a>',
+    datanote:"No guardamos tus datos — se usan solo para calcular tu resultado directamente en tu navegador y nunca se transmiten a ningún sitio.",
+    leftslogan:"¡Cambia tus cifras — cambia tu realidad!",
+    checkingPayment:"Verificando tu pago… la página se actualizará automáticamente, no es necesario salir.",
+    paymentNotFoundYet:"El pago aún no está confirmado. Si ya pagaste, espera un poco y haz clic abajo.<button id='retryPaymentCheck'>Verificar de nuevo</button>",
+    explainer:"Tu número de teléfono no es una cifra al azar. Puede ser una fuente constante de problemas, o funcionar como un amuleto de la suerte — creas en ello o no. Ingresa tus datos y descubre qué programa está codificado en tu número.",
+    trustblock:"No guardamos tus datos y no te ofrecemos nada más — sin listas de correo, sin ventas adicionales. Esto existe por una sola razón: para que por fin desaparezca la pregunta «¿por qué me pasa esto?».",
+    footer:"© Luna Miller · Método cuántico del número"},
+  pt: {flag:"🇵🇹", eyebrow:"Luna Miller · Método Quântico",
+    h1:"Azar? Dívidas? Solidão?<br><em>Você faz de tudo e nada muda?</em>",
+    hook:"Cansado de sobreviver em vez de viver? O resultado não muda, faça o que fizer. Descubra agora mesmo por que isso acontece com você.",
+    lname:"Apelido", fname:"Nome", mname:"Nome do meio", dob:"Data de nascimento", phone:"Número de telefone",
+    gender:"Sexo", genderMale:"Homem", genderFemale:"Mulher",
+    formnote:"Insira os seus dados exatamente como no passaporte — disso depende a precisão do cálculo.",
+    mnamehint:"· se constar no seu passaporte — preencha",
+    selectCountry:"🌍 Escolha o país",
+    dobDay:"Dia", dobYear:"Ano", dobMonth:"Mês",
+    ph_lname:"Silva", ph_fname:"João", ph_mname:"",
+    btn:"Descobrir o que meu número esconde", tag:"A sua leitura quântica está pronta", priceusd:"≈ $5,5", paynote:"Pagamento seguro. A leitura completa abre nesta página.",
+    socialproof:"Milhares de pessoas descobriram o motivo e mudaram de vida",
+    discountbadge:"Oferta especial · −78%", countdownlabel:"A oferta termina em:",
+    consenttext:'Concordo com a <a href="privacy-policy.html" id="link_privacy" target="_blank" rel="noopener">política de privacidade</a> e os <a href="oferta.html" id="link_offer" target="_blank" rel="noopener">termos de serviço</a>, e <a href="consent.html" id="link_consent" target="_blank" rel="noopener">consinto com o tratamento dos meus dados pessoais</a>',
+    datanote:"Não guardamos os seus dados — eles são usados apenas para calcular o seu resultado diretamente no seu navegador e nunca são transmitidos a lugar nenhum.",
+    leftslogan:"Mude os seus números — mude a sua realidade!",
+    checkingPayment:"Verificando o seu pagamento… a página vai atualizar automaticamente, não precisa sair.",
+    paymentNotFoundYet:"Pagamento ainda não confirmado. Se já pagou, aguarde um pouco e clique abaixo.<button id='retryPaymentCheck'>Verificar novamente</button>",
+    explainer:"O seu número de telefone não é um número qualquer. Pode ser uma fonte constante de problemas, ou funcionar como um amuleto da sorte — quer você acredite ou não. Insira os seus dados e descubra que programa está codificado no seu número.",
+    trustblock:"Não guardamos os seus dados e não vamos empurrar nada para você — sem listas de e-mail, sem vendas extras. Isso existe por um único motivo: para que a pergunta «por que isso acontece comigo?» finalmente desapareça.",
+    footer:"© Luna Miller · Método quântico do número"},
+  de: {flag:"🇩🇪", eyebrow:"Luna Miller · Quantenmethode",
+    h1:"Pech? Schulden? Einsamkeit?<br><em>Du tust alles — und nichts ändert sich?</em>",
+    hook:"Müde davon, nur zu überleben statt zu leben? Das Ergebnis ändert sich nicht, egal was du tust. Finde jetzt sofort heraus, warum dir das passiert.",
+    lname:"Nachname", fname:"Vorname", mname:"Zweiter Vorname", dob:"Geburtsdatum", phone:"Telefonnummer",
+    gender:"Geschlecht", genderMale:"Mann", genderFemale:"Frau",
+    formnote:"Gib deine Daten genau wie im Reisepass ein — davon hängt die Genauigkeit der Berechnung ab.",
+    mnamehint:"· falls im Reisepass vorhanden — bitte ausfüllen",
+    selectCountry:"🌍 Land wählen",
+    dobDay:"Tag", dobYear:"Jahr", dobMonth:"Monat",
+    ph_lname:"Müller", ph_fname:"Hans", ph_mname:"",
+    btn:"Aufdecken, was meine Nummer verbirgt", tag:"Deine Quantenanalyse ist fertig", priceusd:"≈ $5,5", paynote:"Sichere Zahlung. Die volle Analyse öffnet sich auf dieser Seite.",
+    socialproof:"Tausende haben den Grund entdeckt und ihr Leben verändert",
+    discountbadge:"Sonderangebot · −78%", countdownlabel:"Angebot endet in:",
+    consenttext:'Ich stimme der <a href="privacy-policy.html" id="link_privacy" target="_blank" rel="noopener">Datenschutzerklärung</a> und den <a href="oferta.html" id="link_offer" target="_blank" rel="noopener">Nutzungsbedingungen</a> zu und <a href="consent.html" id="link_consent" target="_blank" rel="noopener">willige in die Verarbeitung meiner personenbezogenen Daten ein</a>',
+    datanote:"Wir speichern deine Daten nicht — sie werden nur zur Berechnung direkt in deinem Browser verwendet und niemals irgendwohin übertragen.",
+    leftslogan:"Ändere deine Zahlen — ändere deine Realität!",
+    checkingPayment:"Zahlung wird geprüft… die Seite aktualisiert sich automatisch, bitte nicht verlassen.",
+    paymentNotFoundYet:"Zahlung noch nicht bestätigt. Falls du schon bezahlt hast, warte kurz und klicke unten.<button id='retryPaymentCheck'>Erneut prüfen</button>",
+    explainer:"Deine Telefonnummer ist keine zufällige Zahlenfolge. Sie kann eine Quelle ständiger Probleme sein, oder wie ein Glücksbringer wirken — egal ob du daran glaubst oder nicht. Gib deine Daten ein und finde heraus, welches Programm in deiner Nummer codiert ist.",
+    trustblock:"Wir speichern deine Daten nicht und wollen dir nichts aufdrängen — keine Newsletter, kein Upselling. Das gibt es aus einem einzigen Grund: damit die Frage 'warum passiert mir das ständig?' endlich verschwindet.",
+    footer:"© Luna Miller · Quantenmethode der Nummer"},
+  zh: {flag:"🇨🇳", eyebrow:"Luna Miller · 量子方法",
+    h1:"总倒霉？欠债？孤独？<br><em>明明拼尽全力，却一事无成？</em>",
+    hook:"厌倦了只是生存而不是生活？无论你做什么，结果都不会改变。现在就查明，这一切为什么会发生在你身上。",
+    lname:"姓氏", fname:"名字", mname:"中间名（可选）", dob:"出生日期", phone:"电话号码",
+    gender:"性别", genderMale:"男", genderFemale:"女",
+    formnote:"请按护照上的信息准确填写——这关系到计算的准确性。",
+    mnamehint:"· 如护照上有中间名，请务必填写",
+    selectCountry:"🌍 选择国家",
+    dobDay:"日", dobYear:"年", dobMonth:"月",
+    ph_lname:"王", ph_fname:"伟", ph_mname:"",
+    btn:"揭示号码隐藏的秘密", tag:"你的量子解读已生成", priceusd:"≈ $5.5", paynote:"支付安全。付款后将在本页解锁完整解读。",
+    socialproof:"已有数千人找到原因，改变了自己的生活",
+    discountbadge:"限时特惠 · −78%", countdownlabel:"优惠倒计时：",
+    consenttext:'我同意<a href="privacy-policy.html" id="link_privacy" target="_blank" rel="noopener">隐私政策</a>和<a href="oferta.html" id="link_offer" target="_blank" rel="noopener">服务条款</a>，并<a href="consent.html" id="link_consent" target="_blank" rel="noopener">同意处理我的个人数据</a>',
+    datanote:"我们不会保存你的数据——数据仅在你的浏览器中用于计算，绝不会被传输到任何地方。",
+    leftslogan:"改变你的数字 — 改变你的现实！",
+    checkingPayment:"正在核实付款…页面将自动更新，无需离开。",
+    paymentNotFoundYet:"付款尚未确认。如果你已付款，请稍等片刻后点击下方按钮。<button id='retryPaymentCheck'>重新检查</button>",
+    explainer:"你的电话号码不是随机的数字组合。它可能是持续问题的根源，也可能像幸运符一样发挥作用——无论你是否相信。输入你的资料，看看你的号码里到底编码了什么程序。",
+    trustblock:"我们不会保存你的数据，也不会向你推销任何东西——没有邮件推送，没有额外销售。这一切只有一个目的：让「为什么这一切总发生在我身上」这个问题终于得到答案。",
+    footer:"© Luna Miller · 号码量子方法"}
+};
+
+const mnameField = document.getElementById('mname').closest('.field');
+
+let currentLang = 'ru';
+function applyLang(code){
+  currentLang = code;
+  const t = LANGS[code];
+  populateMonths(code);
+  document.getElementById('dobMonthDefault').textContent = t.dobMonth;
+  document.getElementById('dobDay').options[0].textContent = t.dobDay;
+  document.getElementById('dobYear').options[0].textContent = t.dobYear;
+  document.getElementById('t_eyebrow').textContent = t.eyebrow;
+  document.getElementById('t_h1').innerHTML = t.h1;
+  document.getElementById('t_hook').textContent = t.hook;
+  document.getElementById('t_socialproof').textContent = t.socialproof;
+  document.getElementById('t_explainer').textContent = t.explainer;
+  document.getElementById('t_trustblock').textContent = t.trustblock;
+  document.getElementById('t_discountbadge').textContent = t.discountbadge;
+  document.getElementById('t_countdownlabel').textContent = t.countdownlabel;
+  document.getElementById('t_consenttext').innerHTML = t.consenttext;
+  document.getElementById('t_datanote').textContent = t.datanote;
+  document.getElementById('t_leftslogan').textContent = t.leftslogan;
+
+  document.getElementById('l_lname').textContent = t.lname;
+  document.getElementById('l_fname').textContent = t.fname;
+  document.getElementById('l_mname').textContent = t.mname;
+  document.getElementById('l_dob').textContent = t.dob;
+  document.getElementById('l_phone').textContent = t.phone;
+  document.getElementById('l_gender').textContent = t.gender;
+  document.getElementById('t_formnote').textContent = t.formnote;
+  document.getElementById('t_mnamehint').textContent = t.mnamehint;
+  document.getElementById('countrySelectDefault').textContent = t.selectCountry;
+  document.getElementById('t_genderMale').textContent = t.genderMale;
+  document.getElementById('t_genderFemale').textContent = t.genderFemale;
+  document.getElementById('lname').placeholder = t.ph_lname || '';
+  document.getElementById('fname').placeholder = t.ph_fname || '';
+  document.getElementById('mname').placeholder = t.ph_mname || '';
+  document.getElementById('calcBtn').textContent = t.btn;
+  document.getElementById('t_tag').textContent = t.tag;
+  document.getElementById('t_priceusd').textContent = t.priceusd;
+  document.getElementById('t_paynote').textContent = t.paynote;
+  document.getElementById('t_footer').textContent = t.footer;
+  document.querySelectorAll('.langbtn').forEach(b => b.classList.toggle('active', b.dataset.lang === code));
+
+  // Отчество — только в русской версии (специфика русских имён)
+  if(code === 'ru'){
+    mnameField.style.display = '';
+  } else {
+    mnameField.style.display = 'none';
+    document.getElementById('mname').value = '';
+  }
+  document.documentElement.lang = code;
+}
+
+const langBar = document.getElementById('langBar');
+Object.keys(LANGS).forEach(code => {
+  const btn = document.createElement('button');
+  btn.className = 'langbtn';
+  btn.dataset.lang = code;
+  btn.textContent = LANGS[code].flag + ' ' + code.toUpperCase();
+  btn.addEventListener('click', () => applyLang(code));
+  langBar.appendChild(btn);
+});
+
+// Автоопределение языка по браузеру: RU-раскладка → русская версия, иначе английская
+const browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+const defaultLang = browserLang.startsWith('ru') ? 'ru' : 'en';
+applyLang(defaultLang);
+checkPendingOrderOnLoad();
+
+/* =========================================================
+   ТАЙМЕР АКЦИИ: 24 часа с момента, когда посетитель открыл страницу
+   ========================================================= */
+(function(){
+  const DURATION_MS = 24 * 60 * 60 * 1000;
+  const deadline = Date.now() + DURATION_MS;
+  const el = document.getElementById('countdownTimer');
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+
+  function tick(){
+    const remaining = deadline - Date.now();
+    if(remaining <= 0){
+      el.textContent = '00:00:00';
+      clearInterval(intervalId);
+      return;
+    }
+    const h = Math.floor(remaining / 3600000);
+    const m = Math.floor((remaining % 3600000) / 60000);
+    const s = Math.floor((remaining % 60000) / 1000);
+    el.textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
+  }
+
+  tick();
+  const intervalId = setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
