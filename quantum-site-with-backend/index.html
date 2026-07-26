@@ -1058,7 +1058,7 @@ const LANGS = {
     mnamehint:"· если есть в паспорте — заполни обязательно",
     selectCountry:"🌍 Выбери страну",
     dobDay:"День", dobYear:"Год", dobMonth:"Месяц",
-    ph_lname:"Иванова", ph_fname:"Анна", ph_mname:"Сергеевна",
+    ph_lname:"Иванова", ph_fname:"Анна", ph_mname:"Сергеевна", ph_phone:"Номер телефона",
     btn:"Узнать, что скрывает мой номер", tag:"Твой квантовый расклад найден", priceusd:"≈ $5,5", paynote:"Оплата защищена. После оплаты расшифровка откроется на этой же странице.",
     socialproof:"Тысячи людей узнали причину и изменили свою жизнь",
     discountbadge:"Специальное предложение · −78%", countdownlabel:"Акция действует ещё:",
@@ -1079,7 +1079,7 @@ const LANGS = {
     mnamehint:"· if you have one in your passport — fill it in",
     selectCountry:"🌍 Select country",
     dobDay:"Day", dobYear:"Year", dobMonth:"Month",
-    ph_lname:"Smith", ph_fname:"John", ph_mname:"",
+    ph_lname:"Smith", ph_fname:"John", ph_mname:"", ph_phone:"Phone number",
     btn:"Reveal what my number hides", tag:"Your quantum reading is ready", priceusd:"≈ $5.5", paynote:"Payment is secure. The full reading unlocks on this page.",
     socialproof:"Thousands have discovered the reason and changed their life",
     discountbadge:"Special offer · −78%", countdownlabel:"Offer ends in:",
@@ -1100,7 +1100,7 @@ const LANGS = {
     mnamehint:"· si aparece en tu pasaporte — complétalo",
     selectCountry:"🌍 Elige tu país",
     dobDay:"Día", dobYear:"Año", dobMonth:"Mes",
-    ph_lname:"García", ph_fname:"Carlos", ph_mname:"",
+    ph_lname:"García", ph_fname:"Carlos", ph_mname:"", ph_phone:"Número de teléfono",
     btn:"Descubrir qué esconde mi número", tag:"Tu lectura cuántica está lista", priceusd:"≈ $5.5", paynote:"Pago seguro. La lectura completa se abre en esta página.",
     socialproof:"Miles de personas descubrieron la causa y cambiaron su vida",
     discountbadge:"Oferta especial · −78%", countdownlabel:"La oferta termina en:",
@@ -1121,7 +1121,7 @@ const LANGS = {
     mnamehint:"· se constar no seu passaporte — preencha",
     selectCountry:"🌍 Escolha o país",
     dobDay:"Dia", dobYear:"Ano", dobMonth:"Mês",
-    ph_lname:"Silva", ph_fname:"João", ph_mname:"",
+    ph_lname:"Silva", ph_fname:"João", ph_mname:"", ph_phone:"Número de telefone",
     btn:"Descobrir o que meu número esconde", tag:"A sua leitura quântica está pronta", priceusd:"≈ $5,5", paynote:"Pagamento seguro. A leitura completa abre nesta página.",
     socialproof:"Milhares de pessoas descobriram o motivo e mudaram de vida",
     discountbadge:"Oferta especial · −78%", countdownlabel:"A oferta termina em:",
@@ -1142,7 +1142,7 @@ const LANGS = {
     mnamehint:"· falls im Reisepass vorhanden — bitte ausfüllen",
     selectCountry:"🌍 Land wählen",
     dobDay:"Tag", dobYear:"Jahr", dobMonth:"Monat",
-    ph_lname:"Müller", ph_fname:"Hans", ph_mname:"",
+    ph_lname:"Müller", ph_fname:"Hans", ph_mname:"", ph_phone:"Telefonnummer",
     btn:"Aufdecken, was meine Nummer verbirgt", tag:"Deine Quantenanalyse ist fertig", priceusd:"≈ $5,5", paynote:"Sichere Zahlung. Die volle Analyse öffnet sich auf dieser Seite.",
     socialproof:"Tausende haben den Grund entdeckt und ihr Leben verändert",
     discountbadge:"Sonderangebot · −78%", countdownlabel:"Angebot endet in:",
@@ -1163,7 +1163,7 @@ const LANGS = {
     mnamehint:"· 如护照上有中间名，请务必填写",
     selectCountry:"🌍 选择国家",
     dobDay:"日", dobYear:"年", dobMonth:"月",
-    ph_lname:"王", ph_fname:"伟", ph_mname:"",
+    ph_lname:"王", ph_fname:"伟", ph_mname:"", ph_phone:"电话号码",
     btn:"揭示号码隐藏的秘密", tag:"你的量子解读已生成", priceusd:"≈ $5.5", paynote:"支付安全。付款后将在本页解锁完整解读。",
     socialproof:"已有数千人找到原因，改变了自己的生活",
     discountbadge:"限时特惠 · −78%", countdownlabel:"优惠倒计时：",
@@ -1213,6 +1213,7 @@ function applyLang(code){
   document.getElementById('lname').placeholder = t.ph_lname || '';
   document.getElementById('fname').placeholder = t.ph_fname || '';
   document.getElementById('mname').placeholder = t.ph_mname || '';
+  document.getElementById('phone').placeholder = t.ph_phone || '';
   document.getElementById('calcBtn').textContent = t.btn;
   document.getElementById('t_tag').textContent = t.tag;
   document.getElementById('t_priceusd').textContent = t.priceusd;
