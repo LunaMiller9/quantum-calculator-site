@@ -289,8 +289,8 @@
         <label class="gender-option"><input type="radio" name="gender" value="male" id="genderMale"><span id="t_genderMale">Мужчина</span></label>
         <label class="gender-option"><input type="radio" name="gender" value="female" id="genderFemale"><span id="t_genderFemale">Женщина</span></label>
       </div>
-    </div>
-    <button class="primary" id="calcBtn" disabled>Узнать код номера</button>
+    </div> 
+   <div class="note" id="t_afterpaynote" style="margin-bottom:12px; font-weight:600; color:#c0392b;"></div> <button class="primary" id="calcBtn" disabled>Узнать код номера</button>
     <div class="note" id="t_datanote">Мы не сохраняем твои данные — они используются только для расчёта прямо в твоём браузере и никуда не передаются.</div>
   </div>
 
@@ -1203,6 +1203,7 @@ function applyLang(code){
   document.getElementById('t_countdownlabel').textContent = t.countdownlabel;
   document.getElementById('t_consenttext').innerHTML = t.consenttext;
   document.getElementById('t_datanote').textContent = t.datanote;
+  document.getElementById('t_afterpaynote').textContent = t.afterpaynote || '';
   document.getElementById('t_leftslogan').textContent = t.leftslogan;
 
   document.getElementById('l_lname').textContent = t.lname;
